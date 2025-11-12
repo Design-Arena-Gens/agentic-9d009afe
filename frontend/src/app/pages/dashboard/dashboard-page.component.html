@@ -1,0 +1,61 @@
+<div class="card">
+  <form [formGroup]="filterForm" (ngSubmit)="loadDashboard()" class="filter-form">
+    <div>
+      <label for="start">Início</label>
+      <input type="date" id="start" formControlName="start" />
+    </div>
+    <div>
+      <label for="end">Fim</label>
+      <input type="date" id="end" formControlName="end" />
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit" [disabled]="loading">Atualizar</button>
+    </div>
+  </form>
+</div>
+
+<div class="card-grid" *ngIf="dashboard">
+  <div class="card metric">
+    <h3>Recebíveis</h3>
+    <p>R$ {{ dashboard.totalReceivables | number:'1.2-2' }}</p>
+  </div>
+  <div class="card metric">
+    <h3>Pagáveis</h3>
+    <p>R$ {{ dashboard.totalPayables | number:'1.2-2' }}</p>
+  </div>
+  <div class="card metric">
+    <h3>Entradas de Caixa</h3>
+    <p>R$ {{ dashboard.cashIn | number:'1.2-2' }}</p>
+  </div>
+  <div class="card metric">
+    <h3>Saídas de Caixa</h3>
+    <p>R$ {{ dashboard.cashOut | number:'1.2-2' }}</p>
+  </div>
+  <div class="card metric highlight">
+    <h3>Fluxo Líquido</h3>
+    <p>R$ {{ dashboard.netCashFlow | number:'1.2-2' }}</p>
+  </div>
+</div>
+
+<div class="card" *ngIf="dashboard">
+  <h2>Fluxo de Caixa Mensal</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Mês</th>
+        <th>Entradas</th>
+        <th>Saídas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let point of dashboard.monthlyCashFlow">
+        <td>{{ point.month }}</td>
+        <td>R$ {{ point.cashIn | number:'1.2-2' }}</td>
+        <td>R$ {{ point.cashOut | number:'1.2-2' }}</td>
+      </tr>
+      <tr *ngIf="!dashboard.monthlyCashFlow.length">
+        <td colspan="3">Sem dados para o período selecionado.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

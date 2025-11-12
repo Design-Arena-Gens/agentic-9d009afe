@@ -1,0 +1,37 @@
+.form-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 16px;
+}
+
+.entries {
+  margin-top: 16px;
+}
+
+.entries-header,
+.entry-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.entries-header {
+  font-weight: 600;
+  color: #475569;
+}
+
+.entry-actions,
+.totals {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+}

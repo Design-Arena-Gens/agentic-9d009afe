@@ -1,0 +1,71 @@
+<section class="card">
+  <h2>{{ editingId ? 'Editar Conta' : 'Nova Conta' }}</h2>
+  <form [formGroup]="accountForm" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label>
+        Código
+        <input formControlName="code" placeholder="1.1.1" />
+      </label>
+      <label>
+        Nome
+        <input formControlName="name" placeholder="Caixa" />
+      </label>
+      <label>
+        Tipo
+        <select formControlName="type">
+          <option value="ASSET">Ativo</option>
+          <option value="LIABILITY">Passivo</option>
+          <option value="EQUITY">Patrimônio</option>
+          <option value="REVENUE">Receita</option>
+          <option value="EXPENSE">Despesa</option>
+        </select>
+      </label>
+      <label>
+        Conta Pai
+        <select formControlName="parentId">
+          <option value="">(Nenhuma)</option>
+          <option *ngFor="let account of accounts" [value]="account.id">{{ account.code }} - {{ account.name }}</option>
+        </select>
+      </label>
+    </div>
+    <label>
+      Descrição
+      <textarea formControlName="description" rows="3"></textarea>
+    </label>
+    <div class="actions">
+      <button class="secondary" type="button" (click)="reset()">Cancelar</button>
+      <button class="primary" type="submit">{{ editingId ? 'Atualizar' : 'Criar' }}</button>
+    </div>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Contas</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nome</th>
+        <th>Tipo</th>
+        <th>Conta Pai</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let account of accounts">
+        <td>{{ account.code }}</td>
+        <td>{{ account.name }}</td>
+        <td>{{ account.type }}</td>
+        <td>{{ account.parentCode || '-' }}</td>
+        <td class="actions">
+          <button class="secondary" type="button" (click)="edit(account)">Editar</button>
+          <button class="secondary" type="button" (click)="remove(account)">Excluir</button>
+        </td>
+      </tr>
+      <tr *ngIf="!accounts.length">
+        <td colspan="5">Nenhuma conta cadastrada.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

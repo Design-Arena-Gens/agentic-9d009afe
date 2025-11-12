@@ -1,0 +1,76 @@
+<section class="card">
+  <h2>Novo Lançamento</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label>
+        Data
+        <input type="date" formControlName="transactionDate" />
+      </label>
+      <label>
+        Referência
+        <input formControlName="reference" placeholder="Nº do documento" />
+      </label>
+    </div>
+    <label>
+      Descrição
+      <input formControlName="description" placeholder="Descrição do lançamento" />
+    </label>
+
+    <div class="entries">
+      <div class="entries-header">
+        <span>Conta</span>
+        <span>Débito</span>
+        <span>Crédito</span>
+        <span></span>
+      </div>
+      <div class="entry-row" *ngFor="let entry of entries.controls; let i = index" [formGroup]="entry">
+        <select formControlName="accountId">
+          <option value="">Selecione</option>
+          <option *ngFor="let account of accounts" [value]="account.id">{{ account.code }} - {{ account.name }}</option>
+        </select>
+        <input type="number" step="0.01" min="0" formControlName="debit" />
+        <input type="number" step="0.01" min="0" formControlName="credit" />
+        <button type="button" class="secondary" (click)="removeEntry(i)" [disabled]="entries.length <= 2">Remover</button>
+      </div>
+      <div class="entry-actions">
+        <button type="button" class="secondary" (click)="addEntry()">Adicionar Linha</button>
+      </div>
+      <div class="totals">
+        <span>Total Débito: {{ total('debit') | number:'1.2-2' }}</span>
+        <span>Total Crédito: {{ total('credit') | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="submit">Registrar Lançamento</button>
+    </div>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Lançamentos Recentes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Descrição</th>
+        <th>Referência</th>
+        <th>Débito</th>
+        <th>Crédito</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let transaction of transactions">
+        <td>{{ transaction.transactionDate | date }}</td>
+        <td>{{ transaction.description }}</td>
+        <td>{{ transaction.reference || '-' }}</td>
+        <td>R$ {{ transaction.totalDebit | number:'1.2-2' }}</td>
+        <td>R$ {{ transaction.totalCredit | number:'1.2-2' }}</td>
+      </tr>
+      <tr *ngIf="!transactions.length">
+        <td colspan="5">Nenhum lançamento registrado.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

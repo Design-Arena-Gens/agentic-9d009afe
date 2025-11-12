@@ -1,0 +1,27 @@
+.form-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.badge {
+  text-transform: capitalize;
+}
+
+.badge.warning {
+  background-color: #fde68a;
+  color: #92400e;
+}

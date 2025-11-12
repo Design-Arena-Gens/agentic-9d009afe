@@ -1,0 +1,73 @@
+<section class="card">
+  <h2>{{ editingId ? 'Editar Pagamento' : 'Novo Pagamento' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <label>
+        Fatura
+        <select formControlName="invoiceId">
+          <option value="">Selecione</option>
+          <option *ngFor="let invoice of invoices" [value]="invoice.id">
+            {{ invoice.invoiceNumber }} - {{ invoice.type === 'ACCOUNTS_RECEIVABLE' ? invoice.customerName : invoice.vendorName }}
+          </option>
+        </select>
+      </label>
+      <label>
+        Data
+        <input type="date" formControlName="paymentDate" />
+      </label>
+      <label>
+        Valor
+        <input type="number" min="0" step="0.01" formControlName="amount" />
+      </label>
+      <label>
+        Método
+        <input formControlName="method" placeholder="PIX, TED, Boleto" />
+      </label>
+      <label>
+        Referência
+        <input formControlName="reference" placeholder="Identificador" />
+      </label>
+    </div>
+    <label>
+      Observações
+      <textarea rows="3" formControlName="notes"></textarea>
+    </label>
+    <div class="actions">
+      <button class="secondary" type="button" (click)="reset()">Cancelar</button>
+      <button class="primary" type="submit">{{ editingId ? 'Atualizar' : 'Registrar' }}</button>
+    </div>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Pagamentos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fatura</th>
+        <th>Data</th>
+        <th>Valor</th>
+        <th>Método</th>
+        <th>Referência</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let payment of payments">
+        <td>{{ payment.invoiceNumber }}</td>
+        <td>{{ payment.paymentDate | date }}</td>
+        <td>R$ {{ payment.amount | number:'1.2-2' }}</td>
+        <td>{{ payment.method || '-' }}</td>
+        <td>{{ payment.reference || '-' }}</td>
+        <td class="actions">
+          <button class="secondary" type="button" (click)="edit(payment)">Editar</button>
+          <button class="secondary" type="button" (click)="delete(payment)">Excluir</button>
+        </td>
+      </tr>
+      <tr *ngIf="!payments.length">
+        <td colspan="6">Nenhum pagamento registrado.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
